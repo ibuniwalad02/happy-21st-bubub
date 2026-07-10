@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 21st, Bubub — Untuk Dede</title>
+<meta name="description" content="Selamat Ulang Tahun ke-21 Dede Rahma Azzahra Juanda, dari Ibun.">
+
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          blush: '#f8c8dc',
+          hotpink: '#ff69b4',
+          dusty: '#c99aa3',
+          cream: '#fff8f3',
+          rosegold: '#b76e79',
+        },
+        fontFamily: {
+          serif: ['"Playfair Display"', 'serif'],
+          hand: ['"Great Vibes"', 'cursive'],
+          body: ['"Poppins"', 'sans-serif'],
+        },
+      },
+    },
+  }
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Canvas Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Poppins', sans-serif; background: #fff8f3; }
+  .font-serif-title { font-family: 'Playfair Display', serif; }
+  .font-script { font-family: 'Great Vibes', cursive; }
+
+  ::selection { background: #ff69b4; color: white; }
+
+  /* Fade in on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Soft floating hearts background */
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+  }
+  .floating-heart {
+    position: fixed;
+    bottom: -10vh;
+    font-size: 1.5rem;
+    color: #ff69b4;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    z-index: 40;
+  }
+
+  .letter-body p { margin-bottom: 1.25rem; }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #fff0f5; }
+  ::-webkit-scrollbar-thumb { background: #f8c8dc; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #ff69b4; }
+
+  .gallery-item { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+  .gallery-item:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 20px 40px -12px rgba(199,122,140,0.45); }
+  .gallery-item img { filter: saturate(1.03) contrast(1.02); }
+
+  .card-reason { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+  .card-reason:hover { transform: translateY(-8px); box-shadow: 0 18px 35px -10px rgba(255,105,180,0.35); }
+
+  #lightbox { backdrop-filter: blur(6px); }
+
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: '';
+    position: absolute; left: 0; bottom: -4px;
+    width: 0; height: 2px; background: #ff69b4;
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after { width: 100%; }
+</style>
+</head>
+
+<body class="text-stone-700 antialiased">
+
+<!-- ================= NAVBAR ================= -->
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white/70 backdrop-blur-md shadow-sm">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3 flex items-center justify-between">
+    <a href="#beranda" class="font-serif-title text-lg sm:text-xl font-bold text-rosegold tracking-wide">
+      Happy 21<sup class="text-xs">st</sup>, Bubub <span class="text-hotpink">❤</span>
+    </a>
+
+    <!-- Desktop menu -->
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
+      <li><a href="#beranda" class="nav-link hover:text-hotpink">Beranda</a></li>
+      <li><a href="#surat" class="nav-link hover:text-hotpink">Suratku</a></li>
+      <li><a href="#kenapa-spesial" class="nav-link hover:text-hotpink">Kenangan Kita</a></li>
+      <li><a href="#galeri" class="nav-link hover:text-hotpink">Galeri</a></li>
+      <li><a href="#harapan" class="nav-link hover:text-hotpink">Harapan</a></li>
+    </ul>
+
+    <div class="flex items-center gap-3">
+      <button id="kissBtn" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-hotpink to-rosegold text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300">
+        <span>Kirim Ciuman Virtual</span> <span>💋</span>
+      </button>
+      <!-- Mobile menu toggle -->
+      <button id="menuToggle" class="md:hidden text-2xl text-rosegold">☰</button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="md:hidden hidden flex-col bg-white/95 backdrop-blur-md px-6 pb-5 pt-2 gap-4 text-stone-600 font-medium">
+    <a href="#beranda" class="mobile-link py-1 border-b border-blush/40">Beranda</a>
+    <a href="#surat" class="mobile-link py-1 border-b border-blush/40">Suratku</a>
+    <a href="#kenapa-spesial" class="mobile-link py-1 border-b border-blush/40">Kenangan Kita</a>
+    <a href="#galeri" class="mobile-link py-1 border-b border-blush/40">Galeri</a>
+    <a href="#harapan" class="mobile-link py-1 border-b border-blush/40">Harapan</a>
+    <button id="kissBtnMobile" class="mt-2 bg-gradient-to-r from-hotpink to-rosegold text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-md w-fit">Kirim Ciuman Virtual 💋</button>
+  </div>
+</nav>
+
+<!-- ================= HERO SECTION ================= -->
+<section id="beranda" class="relative min-h-screen flex items-end justify-center overflow-hidden">
+  <!-- Ganti src dengan foto: close-up cantik dede sebagai hero utama, wajah jelas & menawan -->
+  <img src="https://picsum.photos/id/1005/2000/1200" alt="Dede Rahma Azzahra Juanda"
+       class="absolute inset-0 w-full h-full object-cover object-top scale-105">
+  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-rosegold/20 to-transparent"></div>
+
+  <div class="relative z-10 max-w-3xl mx-auto px-6 pb-20 sm:pb-28 text-center text-white">
+    <p class="reveal font-script text-3xl sm:text-4xl text-blush mb-2">Untuk Dede Sayangku,</p>
+    <h1 class="reveal font-serif-title text-3xl sm:text-5xl md:text-6xl font-bold leading-tight drop-shadow-lg">
+      Selamat Ulang Tahun ke-21,<br class="hidden sm:block"> Dede Sayangku ❤️
+    </h1>
+    <p class="reveal mt-5 text-base sm:text-lg text-white/90 font-light max-w-xl mx-auto leading-relaxed">
+      Besok kamu sudah 21 tahun. Aku bersyukur bisa ada di sampingmu di usia seindah ini,
+      cantikku.
+    </p>
+    <a href="#surat" class="reveal inline-block mt-8 bg-white text-rosegold font-semibold px-8 py-3.5 rounded-full shadow-lg hover:bg-hotpink hover:text-white transition-all duration-300 hover:scale-105">
+      Baca Suratku 💌
+    </a>
+  </div>
+
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/70 animate-bounce z-10">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+    </svg>
+  </div>
+</section>
+
+<!-- ================= SURAT CINTA ================= -->
+<section id="surat" class="relative py-24 px-5 sm:px-8 bg-gradient-to-b from-cream via-blush/20 to-cream">
+  <div class="max-w-3xl mx-auto">
+    <div class="reveal text-center mb-14">
+      <span class="font-script text-4xl text-hotpink">Dari hati yang paling dalam</span>
+      <h2 class="font-serif-title text-2xl sm:text-4xl font-bold text-stone-800 mt-3">
+        Surat dari Ibun untuk Dede<br class="hidden sm:block"> di Hari Ulang Tahunmu yang ke-21
+      </h2>
+    </div>
+
+    <div class="reveal bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-7 sm:p-12 border border-blush/40 letter-body text-stone-600 leading-relaxed text-[15px] sm:text-base">
+      <p class="font-script text-2xl text-rosegold mb-6">Untuk Dede Rahma Azzahra Juanda, dede sayangku,</p>
+
+      <p>Sebelum aku mulai nulis semua ini, aku duduk cukup lama cuma buat mikirin gimana caranya nulis surat yang bisa ngewakilin semua yang aku rasain ke kamu. Tapi ternyata susah, dede. Bukan karena aku nggak tahu harus bilang apa, tapi karena rasanya kok kayak nggak akan pernah cukup kata-kata untuk ngejelasin betapa bersyukurnya aku punya kamu. Jadi aku putusin buat nulis apa adanya aja, sejujur-jujurnya, kayak aku lagi ngomong langsung ke kamu, pelan-pelan, sambil megang tangan kamu.</p>
+
+      <p>Besok, 30 Juli 2026, kamu genap 21 tahun. Dua puluh satu tahun kamu hidup di dunia ini, dan aku cuma kebagian sebagian kecil dari perjalanan itu — tapi bagian kecil itu udah jadi bagian paling berharga dalam hidup aku. Setiap kali aku mikirin gimana kamu tumbuh jadi perempuan yang sekarang aku kenal, aku selalu kagum. Bukan cuma soal cantiknya kamu — walaupun ya jujur aja, kamu emang cantik banget, dari senyum kamu yang bikin aku lupa mau ngomong apa, sampai cara kamu natain rambut atau milih outfit, semua kamu bikin keliatan effortless. Tapi yang bikin aku makin sayang itu bukan cuma yang keliatan dari luar. Ini soal gimana kamu perhatian ke orang-orang di sekitar kamu, gimana kamu tetap lembut walaupun kamu lagi capek, gimana kamu selalu mikirin orang lain duluan sebelum diri kamu sendiri. Itu yang bikin kamu spesial, dede. Bukan cuma cantik di foto, tapi cantik juga hatinya.</p>
+
+      <p>Aku sering banget kebayang-bayang momen-momen kecil kita. Waktu kita foto photobooth berdua, kamu ketawa random terus aku ikutan ketawa padahal nggak tau kenapa — itu salah satu momen paling simpel tapi paling aku suka. Terus inget nggak waktu kita ke IKEA, kamu duduk di antara bunga-bunga display, difoto sekali doang tapi hasilnya kayak difoto pro. Aku sampe mikir, "kok bisa ya orang secantik ini duduk santai aja di tengah toko furniture dan tetep keliatan kayak lagi photoshoot." Terus waktu kita ke galeri seni itu, kamu berdiri di depan lukisan sambil megang rambut, aku diam-diam foto kamu karena aku pengen simpen momen itu selamanya. Ada juga waktu kita di cafe, foto di depan cermin, cuma berdua, nggak ngomong banyak, cuma saling deket aja — itu salah satu momen favorit aku. Karena di saat-saat kayak gitu aku ngerasa, oh ini dia, ini rumah aku. Bukan tempat, tapi kamu.</p>
+
+      <p>Aku juga mau bilang makasih, dede. Makasih udah selalu support aku, apalagi di masa-masa aku pusing sama skripsi atau kerjaan. Kamu selalu ada, walaupun cuma lewat chat, walaupun cuma nanya "udah makan belum" atau "gimana progressnya", itu artinya gede banget buat aku. Kamu tuh kayak tempat aku pulang. Sesibuk apapun harian aku, seberantakan apapun pikiran aku, begitu inget kamu, atau begitu denger suara kamu, semuanya jadi lebih ringan. Kamu itu bukan cuma pacar aku, dede, kamu partner terbaik yang pernah aku punya. Partner buat cerita hal receh, partner buat diem-dieman pas capek, partner buat semua rencana masa depan yang kadang aku sendiri masih ragu tapi karena ada kamu jadi berani aku bayangin.</p>
+
+      <p>Di usia 21 ini, aku pengen kamu tahu, aku doain yang terbaik buat kamu, dede. Aku pengen kamu makin sukses, apapun yang lagi kamu kejar sekarang, semoga dimudahkan. Aku pengen kamu selalu sehat, jangan begadang mulu, jangan lupa makan, jaga diri kamu kayak kamu jagain orang lain. Aku pengen semua mimpi-mimpi kamu satu-satu kesampaian, dan aku pengen jadi salah satu orang yang ada di samping kamu pas semua itu kejadian, nemenin kamu rayain setiap pencapaian sekecil apapun itu. Dan yang paling penting, aku pengen hubungan kita makin kuat. Bukan cuma bertahan, tapi makin dalam, makin ngerti satu sama lain, makin sayang dari hari ke hari.</p>
+
+      <p>Aku juga mau janji sesuatu ke kamu, dede — bukan janji yang muluk-muluk, tapi janji sederhana yang aku niatin bener-bener aku pegang. Aku janji akan selalu ada, di saat kamu seneng maupun capek. Aku janji akan terus belajar jadi orang yang lebih baik buat kamu. Aku janji nggak akan berhenti bikin kamu ngerasa dicintai, walaupun cuma dari hal-hal kecil kayak nanya kabar kamu tiap hari atau denger cerita kamu sampai habis tanpa motong. Sesederhana itu, tapi aku serius, dede.</p>
+
+      <p>Jadi, selamat ulang tahun ke-21, dede sayangku, cantikku, bubub aku satu-satunya. Makasih udah lahir ke dunia ini, dan makasih lebih lagi karena kamu ngizinin aku jadi bagian dari hidup kamu. Aku sayang kamu, hari ini, besok, dan seterusnya.</p>
+
+      <p class="text-right font-script text-2xl text-rosegold mt-8">Selalu jadi milikmu,<br>Ibun 🤍</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KENAPA DEDE SPESIAL ================= -->
+<section id="kenapa-spesial" class="py-24 px-5 sm:px-8 bg-cream">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal text-center mb-14">
+      <span class="font-script text-4xl text-hotpink">Alasan-alasan kecil (tapi besar buat aku)</span>
+      <h2 class="font-serif-title text-2xl sm:text-4xl font-bold text-stone-800 mt-3">Kenapa Dede Begitu Spesial</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="reveal card-reason bg-white rounded-2xl p-6 shadow-md border border-blush/30 text-center">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-full overflow-hidden ring-4 ring-blush">
+          <img src="https://picsum.photos/id/1011/200/200" alt="Senyum dede" class="w-full h-full object-cover">
+        </div>
+        <h3 class="font-semibold text-stone-800 mb-2">Senyumnya yang Bikin Hari Aku Cerah</h3>
+        <p class="text-sm text-stone-500">Sesulit apapun harian aku, satu senyum kamu selalu berhasil bikin semuanya kerasa baik-baik aja.</p>
+      </div>
+
+      <div class="reveal card-reason bg-white rounded-2xl p-6 shadow-md border border-blush/30 text-center">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-full overflow-hidden ring-4 ring-blush">
+          <img src="https://picsum.photos/id/1009/200/200" alt="Gaya foto dede" class="w-full h-full object-cover">
+        </div>
+        <h3 class="font-semibold text-stone-800 mb-2">Selalu Fotogenic di Setiap Angle</h3>
+        <p class="text-sm text-stone-500">Difoto asal jepret aja hasilnya tetep kayak majalah. Aku aja kadang minder motretin kamu, takut nggak seindah aslinya.</p>
+      </div>
+
+      <div class="reveal card-reason bg-white rounded-2xl p-6 shadow-md border border-blush/30 text-center">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-full overflow-hidden ring-4 ring-blush">
+          <img src="https://picsum.photos/id/201/200/200" alt="Support skripsi" class="w-full h-full object-cover">
+        </div>
+        <h3 class="font-semibold text-stone-800 mb-2">Support System Nomor Satu</h3>
+        <p class="text-sm text-stone-500">Waktu aku pusing sama skripsi dan kerjaan, kamu yang paling sabar dengerin keluh kesah aku tanpa capek.</p>
+      </div>
+
+      <div class="reveal card-reason bg-white rounded-2xl p-6 shadow-md border border-blush/30 text-center">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-full overflow-hidden ring-4 ring-blush">
+          <img src="https://picsum.photos/id/1006/200/200" alt="Keceriaan bersama" class="w-full h-full object-cover">
+        </div>
+        <h3 class="font-semibold text-stone-800 mb-2">Selalu Bawa Keceriaan</h3>
+        <p class="text-sm text-stone-500">Momen paling receh sekalipun jadi berkesan kalau udah sama kamu. Ketawa random jadi kenangan favorit.</p>
+      </div>
+
+      <div class="reveal card-reason bg-white rounded-2xl p-6 shadow-md border border-blush/30 text-center">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-full overflow-hidden ring-4 ring-blush">
+          <img src="https://picsum.photos/id/1008/200/200" alt="Elegan dan anggun" class="w-full h-full object-cover">
+        </div>
+        <h3 class="font-semibold text-stone-800 mb-2">Anggun Tanpa Berusaha</h3>
+        <p class="text-sm text-stone-500">Mau formal atau santai, kamu selalu keliatan elegan. Aku bangga banget jalan di samping kamu.</p>
+      </div>
+
+      <div class="reveal card-reason bg-white rounded-2xl p-6 shadow-md border border-blush/30 text-center">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-full overflow-hidden ring-4 ring-blush">
+          <img src="https://picsum.photos/id/29/200/200" alt="Kehangatan dede" class="w-full h-full object-cover">
+        </div>
+        <h3 class="font-semibold text-stone-800 mb-2">Rumah dalam Bentuk Manusia</h3>
+        <p class="text-sm text-stone-500">Nggak peduli seberantakan apa hari aku, begitu ada kamu, semuanya berasa lebih ringan dan tenang.</p>
+      </div>
+
+      <div class="reveal card-reason bg-white rounded-2xl p-6 shadow-md border border-blush/30 text-center">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-full overflow-hidden ring-4 ring-blush">
+          <img src="https://picsum.photos/id/160/200/200" alt="Ceria dan hangat" class="w-full h-full object-cover">
+        </div>
+        <h3 class="font-semibold text-stone-800 mb-2">Cantik di Tempat Manapun</h3>
+        <p class="text-sm text-stone-500">Di tengah toko furniture sekalipun, kamu tetap jadi yang paling menarik perhatian aku.</p>
+      </div>
+
+      <div class="reveal card-reason bg-white rounded-2xl p-6 shadow-md border border-blush/30 text-center">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-full overflow-hidden ring-4 ring-blush">
+          <img src="https://picsum.photos/id/1005/200/200" alt="Partner terbaik" class="w-full h-full object-cover">
+        </div>
+        <h3 class="font-semibold text-stone-800 mb-2">Partner Terbaik Sepanjang Waktu</h3>
+        <p class="text-sm text-stone-500">Dari hal serius sampai hal random, kamu selalu jadi orang pertama yang aku pengen ceritain semuanya.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERI KENANGAN ================= -->
+<section id="galeri" class="py-24 px-5 sm:px-8 bg-gradient-to-b from-cream to-blush/20">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal text-center mb-14">
+      <span class="font-script text-4xl text-hotpink">Sekeping demi sekeping</span>
+      <h2 class="font-serif-title text-2xl sm:text-4xl font-bold text-stone-800 mt-3">Galeri Kenangan Kita</h2>
+      <p class="text-stone-500 mt-3 max-w-lg mx-auto text-sm sm:text-base">Klik foto untuk lihat lebih besar ✨</p>
+    </div>
+
+    <div class="columns-2 sm:columns-3 lg:columns-4 gap-4 space-y-4">
+
+      <div class="gallery-item break-inside-avoid rounded-2xl overflow-hidden shadow-md cursor-pointer relative group" data-caption="Momen-momen random kita yang selalu bikin aku senyum sendiri">
+        <img src="https://picsum.photos/id/1011/600/800" alt="Photobooth stiker" class="w-full object-cover">
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all flex items-end p-3 opacity-0 group-hover:opacity-100">
+          <p class="text-white text-xs font-medium">Momen random yang bikin senyum sendiri</p>
+        </div>
+      </div>
+
+      <div class="gallery-item break-inside-avoid rounded-2xl overflow-hidden shadow-md cursor-pointer relative group" data-caption="Kamu dikelilingi bunga tetap kalah cantiknya sama kamu">
+        <img src="https://picsum.photos/id/160/600/800" alt="Dede di IKEA" class="w-full object-cover">
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all flex items-end p-3 opacity-0 group-hover:opacity-100">
+          <p class="text-white text-xs font-medium">Dikelilingi bunga, tetap kalah cantik sama kamu</p>
+        </div>
+      </div>
+
+      <div class="gallery-item break-inside-avoid rounded-2xl overflow-hidden shadow-md cursor-pointer relative group" data-caption="Aku paling suka momen seperti ini, cuma berdua">
+        <img src="https://picsum.photos/id/1005/600/800" alt="Couple di cafe" class="w-full object-cover">
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all flex items-end p-3 opacity-0 group-hover:opacity-100">
+          <p class="text-white text-xs font-medium">Momen begini, cuma berdua, favorit aku</p>
+        </div>
+      </div>
+
+      <div class="gallery-item break-inside-avoid rounded-2xl overflow-hidden shadow-md cursor-pointer relative group" data-caption="Setiap angle kamu selalu cantik, bubub">
+        <img src="https://picsum.photos/id/1009/600/800" alt="Close-up dede" class="w-full object-cover">
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all flex items-end p-3 opacity-0 group-hover:opacity-100">
+          <p class="text-white text-xs font-medium">Setiap angle kamu selalu cantik, bubub</p>
+        </div>
+      </div>
+
+      <div class="gallery-item break-inside-avoid rounded-2xl overflow-hidden shadow-md cursor-pointer relative group" data-caption="Kamu berdiri di depan karya seni, tapi mata aku cuma tertuju ke kamu">
+        <img src="https://picsum.photos/id/201/600/800" alt="Dede di galeri seni" class="w-full object-cover">
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all flex items-end p-3 opacity-0 group-hover:opacity-100">
+          <p class="text-white text-xs font-medium">Di antara karya seni, kamu tetap paling menarik</p>
+        </div>
+      </div>
+
+      <div class="gallery-item break-inside-avoid rounded-2xl overflow-hidden shadow-md cursor-pointer relative group" data-caption="Difoto random tapi jadi kenangan yang aku simpan rapi">
+        <img src="https://picsum.photos/id/29/600/800" alt="Photobooth pink" class="w-full object-cover">
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all flex items-end p-3 opacity-0 group-hover:opacity-100">
+          <p class="text-white text-xs font-medium">Difoto random, jadi kenangan yang aku simpan rapi</p>
+        </div>
+      </div>
+
+      <div class="gallery-item break-inside-avoid rounded-2xl overflow-hidden shadow-md cursor-pointer relative group" data-caption="Wajahmu yang selalu jadi favorit aku pandangi">
+        <img src="https://picsum.photos/id/1006/600/800" alt="Dede dengan filter hati" class="w-full object-cover">
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all flex items-end p-3 opacity-0 group-hover:opacity-100">
+          <p class="text-white text-xs font-medium">Wajahmu yang selalu jadi favorit aku pandangi</p>
+        </div>
+      </div>
+
+      <div class="gallery-item break-inside-avoid rounded-2xl overflow-hidden shadow-md cursor-pointer relative group" data-caption="Setiap kali kamu diam menatap kamera, aku selalu ikut terdiam">
+        <img src="https://picsum.photos/id/1008/600/800" alt="Close-up elegan" class="w-full object-cover">
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all flex items-end p-3 opacity-0 group-hover:opacity-100">
+          <p class="text-white text-xs font-medium">Setiap kamu menatap kamera, aku ikut terdiam</p>
+        </div>
+      </div>
+
+      <div class="gallery-item break-inside-avoid rounded-2xl overflow-hidden shadow-md cursor-pointer relative group" data-caption="Latar merah, tapi yang bikin hangat cuma kamu">
+        <img src="https://picsum.photos/id/160/600/800" alt="Photobooth merah" class="w-full object-cover">
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all flex items-end p-3 opacity-0 group-hover:opacity-100">
+          <p class="text-white text-xs font-medium">Latar merah, tapi yang bikin hangat cuma kamu</p>
+        </div>
+      </div>
+
+      <div class="gallery-item break-inside-avoid rounded-2xl overflow-hidden shadow-md cursor-pointer relative group" data-caption="Rambut boleh berubah, tapi cantik kamu nggak pernah pudar">
+        <img src="https://picsum.photos/id/1011/600/800" alt="Close-up dede" class="w-full object-cover">
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all flex items-end p-3 opacity-0 group-hover:opacity-100">
+          <p class="text-white text-xs font-medium">Rambut boleh beda gaya, cantik kamu tetap sama</p>
+        </div>
+      </div>
+
+      <div class="gallery-item break-inside-avoid rounded-2xl overflow-hidden shadow-md cursor-pointer relative group" data-caption="Jalan santai berdua, tapi selalu jadi hari yang aku ingat">
+        <img src="https://picsum.photos/id/1009/600/800" alt="Dede santai jalan" class="w-full object-cover">
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all flex items-end p-3 opacity-0 group-hover:opacity-100">
+          <p class="text-white text-xs font-medium">Jalan santai berdua, hari yang selalu aku ingat</p>
+        </div>
+      </div>
+
+      <div class="gallery-item break-inside-avoid rounded-2xl overflow-hidden shadow-md cursor-pointer relative group" data-caption="Dipeluk kamu, semua capek langsung hilang">
+        <img src="https://picsum.photos/id/201/600/800" alt="Dede dan Ibun" class="w-full object-cover">
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all flex items-end p-3 opacity-0 group-hover:opacity-100">
+          <p class="text-white text-xs font-medium">Dipeluk kamu, semua capek langsung hilang</p>
+        </div>
+      </div>
+
+      <div class="gallery-item break-inside-avoid rounded-2xl overflow-hidden shadow-md cursor-pointer relative group" data-caption="Senyum kecil ini yang paling aku suka dari kamu">
+        <img src="https://picsum.photos/id/29/600/800" alt="Senyum lembut dede" class="w-full object-cover">
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all flex items-end p-3 opacity-0 group-hover:opacity-100">
+          <p class="text-white text-xs font-medium">Senyum kecil ini yang paling aku suka</p>
+        </div>
+      </div>
+
+      <div class="gallery-item break-inside-avoid rounded-2xl overflow-hidden shadow-md cursor-pointer relative group" data-caption="Kamu versi natural ini yang paling aku rindukan">
+        <img src="https://picsum.photos/id/1006/600/800" alt="Dede natural" class="w-full object-cover">
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all flex items-end p-3 opacity-0 group-hover:opacity-100">
+          <p class="text-white text-xs font-medium">Versi natural kamu yang paling aku rindukan</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox modal -->
+<div id="lightbox" class="fixed inset-0 z-[100] hidden bg-black/85 items-center justify-center px-4">
+  <button id="closeLightbox" class="absolute top-6 right-6 text-white text-4xl leading-none hover:text-hotpink transition-colors">&times;</button>
+  <div class="max-w-3xl w-full text-center">
+    <img id="lightboxImg" src="" alt="" class="max-h-[75vh] w-auto mx-auto rounded-xl shadow-2xl">
+    <p id="lightboxCaption" class="text-blush mt-4 font-script text-2xl"></p>
+  </div>
+</div>
+
+<!-- ================= HARAPAN & DOA ================= -->
+<section id="harapan" class="py-24 px-5 sm:px-8 bg-gradient-to-b from-blush/20 via-rosegold/10 to-cream relative overflow-hidden">
+  <div class="max-w-3xl mx-auto text-center relative z-10">
+    <span class="reveal font-script text-4xl text-hotpink">Doa kecil dari Ibun</span>
+    <h2 class="reveal font-serif-title text-2xl sm:text-4xl font-bold text-stone-800 mt-3 mb-10">Harapan & Doa untuk Usia 21</h2>
+
+    <div class="reveal space-y-5 text-stone-600 leading-relaxed text-[15px] sm:text-base">
+      <p>Di usia 21 ini, semoga dede makin percaya sama diri sendiri, makin yakin sama setiap langkah yang diambil, dan nggak pernah ragu buat mengejar apa yang bikin kamu bahagia.</p>
+      <p>Semoga semua yang lagi kamu perjuangkan sekarang — kuliah, karier, mimpi-mimpi kecil yang sering kamu ceritain ke aku sambil ketawa malu-malu — semuanya pelan-pelan terwujud, tepat waktu, tanpa banyak drama.</p>
+      <p>Semoga kamu selalu sehat, dede. Fisik maupun hati. Semoga kamu makin sayang sama diri kamu sendiri sebagaimana kamu sayang ke orang-orang di sekitar kamu.</p>
+      <p>Dan semoga hubungan kita, di usia kamu yang baru ini, semakin kuat, semakin dewasa, semakin nyaman satu sama lain — bukan cuma soal seneng-seneng aja, tapi juga soal saling jaga di masa susah.</p>
+    </div>
+
+    <div class="reveal mt-12 bg-white/70 backdrop-blur-sm border border-blush/40 rounded-2xl px-6 sm:px-10 py-8 shadow-lg">
+      <p class="font-script text-2xl sm:text-3xl text-rosegold leading-relaxed">
+        "Selamat berulang tahun, sayang.<br>
+        Semoga usia baru ini membawamu<br>
+        lebih dekat pada mimpi-mimpimu,<br>
+        dan lebih dekat lagi pada hatiku."
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PENUTUP ================= -->
+<section class="relative py-28 px-5 sm:px-8 bg-gradient-to-br from-rosegold via-hotpink to-dusty text-white overflow-hidden">
+  <div class="max-w-2xl mx-auto text-center relative z-10">
+    <p class="reveal font-script text-4xl sm:text-5xl mb-4">Terima kasih, dede.</p>
+    <p class="reveal text-base sm:text-lg leading-relaxed text-white/95 mb-3">
+      Terima kasih sudah menjadi bagian terbaik dalam hidup aku. Terima kasih sudah jadi tempat pulang paling nyaman,
+      partner paling suportif, dan alasan aku selalu pengen jadi versi terbaik dari diri aku.
+    </p>
+    <p class="reveal text-base sm:text-lg leading-relaxed text-white/95 mb-8">
+      Selamat ulang tahun sekali lagi, sayang. Aku cinta kamu — hari ini, besok, dan di setiap hari sesudahnya.
+    </p>
+    <p class="reveal font-serif-title text-xl sm:text-2xl font-semibold">Selamat Ulang Tahun ke-21, Dede Rahma Azzahra Juanda 🤍</p>
+    <p class="reveal font-script text-2xl mt-4">— Ibun, yang selalu sayang kamu</p>
+
+    <button id="kissBtnFooter" class="reveal mt-10 inline-flex items-center gap-2 bg-white text-rosegold font-semibold px-7 py-3 rounded-full shadow-lg hover:scale-105 transition-transform duration-300">
+      Kirim Ciuman Virtual Sekali Lagi 💋
+    </button>
+  </div>
+</section>
+
+<footer class="bg-stone-900 text-stone-400 text-center text-xs sm:text-sm py-6 px-4">
+  <p>Dibuat dengan sepenuh hati oleh Ibun, untuk Dede Rahma Azzahra Juanda. © 2026</p>
+</footer>
+
+<script>
+  // Navbar scroll style
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      navbar.classList.add('shadow-md');
+    } else {
+      navbar.classList.remove('shadow-md');
+    }
+  });
+
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+    mobileMenu.classList.toggle('flex');
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      mobileMenu.classList.remove('flex');
+    });
+  });
+
+  // Reveal on scroll (fade-in)
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60 % 300);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Confetti + floating hearts trigger
+  function sendVirtualKiss() {
+    if (window.confetti) {
+      confetti({
+        particleCount: 140,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ['#ff69b4', '#f8c8dc', '#b76e79', '#ffffff']
+      });
+      setTimeout(() => {
+        confetti({
+          particleCount: 80,
+          angle: 60,
+          spread: 60,
+          origin: { x: 0 },
+          colors: ['#ff69b4', '#f8c8dc', '#b76e79']
+        });
+        confetti({
+          particleCount: 80,
+          angle: 120,
+          spread: 60,
+          origin: { x: 1 },
+          colors: ['#ff69b4', '#f8c8dc', '#b76e79']
+        });
+      }, 250);
+    }
+
+    const hearts = ['❤️','💕','💖','💗','💋','🌹'];
+    for (let i = 0; i < 18; i++) {
+      setTimeout(() => {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (3.5 + Math.random() * 2.5) + 's';
+        heart.style.fontSize = (1.2 + Math.random() * 1.5) + 'rem';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6500);
+      }, i * 100);
+    }
+  }
+
+  document.getElementById('kissBtn')?.addEventListener('click', sendVirtualKiss);
+  document.getElementById('kissBtnMobile')?.addEventListener('click', sendVirtualKiss);
+  document.getElementById('kissBtnFooter')?.addEventListener('click', sendVirtualKiss);
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const img = item.querySelector('img');
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = item.dataset.caption || '';
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeLightboxFn() {
+    lightbox.classList.add('hidden');
+    lightbox.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('closeLightbox').addEventListener('click', closeLightboxFn);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightboxFn(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightboxFn(); });
+</script>
+
+</body>
+</html>
